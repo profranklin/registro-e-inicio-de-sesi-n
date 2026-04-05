@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GA7-220501096-AA5-EV01</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+           
+        }
+        .container {
+            background: gray;
+            padding: 30px 35px 20px 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+            justify-content: center;
+            align-items: center;
+            
+            
+        }
+        h2 {
+            text-align: center;
+            font-size: 15px;
+            color: white;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            text-align:none ;
+            margin-top: 10px;
+            display: block;
+            margin: 8px auto;
+             
+            
+        }
+        button {
+            justify-content: center;
+            display: flex;
+            width: 105%;
+            padding: 10px 20px;
+            background: #09e8;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            align-items: center;
+            margin: 0 auto;
+            
+            
+        }
+        button:hover {
+            background: #2188;
+            
+        }
+        .message {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .error {
+            color: white;
+        }
+        .success {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Apresurate ¡Crea tu cuenta!</h2>
+    <input type="text" id="regUser" placeholder="Usuario" required>
+    <input type="password" id="regPass" placeholder="Contraseña" required>
+    <button onclick="registrar()">Registrar</button>
+
+    <h2>Iniciar Sesión</h2>
+    <input type="text" id="loginUser" placeholder="Usuario" required>
+    <input type="password" id="loginPass" placeholder="Contraseña" required>
+    <button onclick="iniciarSesion()">Ingresar</button>
+
+    <div id="mensaje" class="message"></div>
+</div>
+
+<script>
+    // Variables para almacenar usuario y contraseña registrados
+    let usuarioRegistrado = "";
+    let contrasenaRegistrada = "";
+
+    function registrar() {
+        const user = document.getElementById("regUser").value.trim();
+        const pass = document.getElementById("regPass").value.trim();
+        const mensaje = document.getElementById("mensaje");
+
+        if (user && pass) {
+            usuarioRegistrado = user;
+            contrasenaRegistrada = pass;
+            mensaje.textContent = "Registro exitoso. Ahora puede iniciar sesión.";
+            mensaje.className = "message success";
+        } else {
+            mensaje.textContent = "Complete todos los campos de registro.";
+            mensaje.className = "message error";
+        }
+    }
+
+    function iniciarSesion() {
+        const user = document.getElementById("loginUser").value.trim();
+        const pass = document.getElementById("loginPass").value.trim();
+        const mensaje = document.getElementById("mensaje");
+
+        if (user === usuarioRegistrado && pass === contrasenaRegistrada) {
+            mensaje.textContent = "Datos correctos. Bienvenido.";
+            mensaje.className = "message success";
+        } else {
+            mensaje.textContent = "Usuario o contraseña incorrectos.";
+            mensaje.className = "message error";
+        }
+    }
+</script>
+
+</body>
+</html>
